@@ -61,24 +61,4 @@ public class Pedido {
                 + "\nTotal: " + calcularTotal() + " euros"
                 + "\nPagado: " + pagado;
     }
-
-    // Método principal para probar las tres clases.
-    public static void main(String[] args) {
-        PedidoLocal local = new PedidoLocal(101, "Pedro", 8.50, 4);
-        PedidoDomicilio domicilio = new PedidoDomicilio(
-                102, "Ana", 12.00, "Calle Mayor 15", 2.50);
-
-        System.out.println("=== PEDIDO EN CAFETERÍA ===");
-        System.out.println(local);
-        local.pagar();
-
-        System.out.println();
-        System.out.println("=== PEDIDO A DOMICILIO ===");
-        System.out.println(domicilio);
-        domicilio.pagar();
-
-        System.out.println();
-        // Esta operación debe mostrar un error porque ya está pagado.
-        domicilio.pagar();
-    }
 }
