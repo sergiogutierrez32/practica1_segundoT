@@ -25,19 +25,30 @@ public class Main {
         Pedido pedido;
 
         if (opcion == 1) {
+
             System.out.print("Numero de mesa: ");
             int mesa = teclado.nextInt();
-            pedido = new PedidoLocal(numero, cliente, precio, mesa);
+            teclado.nextLine();
+
+            System.out.print("Nombre de la sala: ");
+            String nombreSala = teclado.nextLine();
+
+            pedido = new PedidoLocal(
+                    numero, cliente, precio, mesa, nombreSala);
 
         } else if (opcion == 2) {
+
             System.out.print("Direccion de entrega: ");
             String direccion = teclado.nextLine();
-            System.out.println(" ");
+
             System.out.print("Coste del envio: ");
             double costeEnvio = teclado.nextDouble();
-            pedido = new PedidoDomicilio(numero, cliente, precio, direccion, costeEnvio);
+
+            pedido = new PedidoDomicilio(
+                    numero, cliente, precio, direccion, costeEnvio);
 
         } else {
+
             System.out.println("Opcion no valida.");
             teclado.close();
             return;
