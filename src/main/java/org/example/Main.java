@@ -1,17 +1,54 @@
 package org.example;
 
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
-public class Main {
-    static void main() {
-        //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-        // to see how IntelliJ IDEA suggests fixing it.
-        IO.println(String.format("Hello and welcome!"));
+import java.util.Scanner;
 
-        for (int i = 1; i <= 5; i++) {
-            //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-            // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-            IO.println("i = " + i);
+public class Main {
+    public static void main(String[] args) {
+        Scanner teclado = new Scanner(System.in);
+
+        System.out.println("dime que opcion quieres usar");
+        System.out.println("1. Pedido para consumir en el local");
+        System.out.println("2. Pedido a domicilio");
+        System.out.println("Elige una opcion: ");
+        int opcion = teclado.nextInt();
+
+        System.out.println("Numero de pedido: ");
+        int numero = teclado.nextInt();
+        teclado.nextLine();
+
+        System.out.println("Nombre del cliente: ");
+        String cliente = teclado.nextLine();
+
+        System.out.println("El precio del pedido es:  ");
+        double precio = teclado.nextDouble();
+
+        Pedido pedido;
+
+        if (opcion == 1) {
+            System.out.print("Numero de mesa: ");
+            int mesa = teclado.nextInt();
+            pedido = new PedidoLocal(numero, cliente, precio, mesa);
+
+        } else if (opcion == 2) {
+            System.out.print("Direccion de entrega: ");
+            String direccion = teclado.nextLine();
+            System.out.println(" ");
+            System.out.print("Coste del envio: ");
+            double costeEnvio = teclado.nextDouble();
+            pedido = new PedidoDomicilio(numero, cliente, precio, direccion, costeEnvio);
+
+        } else {
+            System.out.println("Opcion no valida.");
+            teclado.close();
+            return;
+        }
+        System.out.print("\n¿Quieres pagar el pedido? (s/n): ");
+        String respuesta = teclado.next();
+
+        if (respuesta.equalsIgnoreCase("s")) {
+            pedido.pagar();
+        } else {
+            System.out.println("Pedido pendiente de pago.");
         }
     }
 }
